@@ -1,5 +1,7 @@
 import { useState } from "react";
 import type { CartItem } from "../../contexts/CartContext";
+import { Preloader } from "../../layouts/Preloader";
+import { useApi } from "../../hooks/useApi";
 
 export const OrderForm = ({
   items,
@@ -12,7 +14,8 @@ export const OrderForm = ({
   const [phone, setPhone] = useState("");
   const [address, setAddress] = useState("");
   const [agreement, setAgreement] = useState(false);
-  const [loading, setLoading] = useState(false);
+
+  const {loading, error, sendData} = useApi('/api/order')
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     const form = e.currentTarget;
@@ -25,40 +28,20 @@ export const OrderForm = ({
     }
 
     setValidated(true)
-    setLoading(true);
 
-    try {
-      const responce = await fetch("http://localhost:3000/api/order", {
-        method: "POST",
-        headers: {
-          "Content-type": "application/json",
-        },
-        body: JSON.stringify({
-          owner: { phone, address },
-          items,
-        }),
-      });
-      if (!responce.ok) throw new Error("response is not ok");
-      onClear();
-    } catch (e) {
-      console.log(e);
-    } finally {
-      setLoading(false);
-    }
+    const result = await sendData("POST", {
+      owner: { phone, address },
+      items,
+    });
 
-    setValidated(true);
+    if (!error && result) onClear();
   };
 
   return (
     <section className="order">
       <h2 className="text-center">Оформить заказ</h2>
       {loading ? (
-        <div className="preloader">
-          <span></span>
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
+        <Preloader />
       ) : (
         <div className="card" style={{
           maxWidth: "30rem",

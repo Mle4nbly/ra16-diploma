@@ -1,23 +1,27 @@
-import { useSearchParams } from "react-router-dom";
 import { Catalog } from "../components/Catalog/Catalog";
 import { CatalogSearchForm } from "../components/Catalog/CatalogSearchForm";
-import { useFetch } from "../hooks/useFetch";
-import type { CategoryType } from "../types/data.types";
-import { useLoadingItems } from "../hooks/useLoadingItems";
+
+import { useApiList } from "../hooks/useApiList";
+import { useSearchParams } from "react-router-dom";
+
+import type { CategoryType, ItemType } from "../types/data.types";
 
 export const CatalogPage = () => {
   const [searchParams] = useSearchParams();
-  const currentFilter = Number(searchParams.get("category")) || null;
+  const currentFilter = searchParams.get("category") || null;
   const query = searchParams.get("q") || null;
 
-  const { data: categories, loading: loadingCategories } =
-    useFetch<CategoryType[]>("/api/categories");
+  const { data: categories, loading: loadingCategories } = useApiList<CategoryType>('/api/categories')
   const {
-    items,
+    data: items,
     loading: loadingItems,
     setOffset,
     hasMore,
-  } = useLoadingItems("/api/items", currentFilter, query);
+  } = useApiList<ItemType>("/api/items", {
+    pagination: true,
+    filter: currentFilter,
+    query: query
+  })
 
   return (
     <section className="catalog">

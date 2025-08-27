@@ -1,21 +1,17 @@
+import { Preloader } from "../../layouts/Preloader";
 import type { ItemType } from "../../types/data.types";
 import { CatalogCardsList } from "../Catalog/CatalogCardsList";
 
-export interface TopSalesProps {
+export interface TopSalesListProps {
   items: ItemType[];
   loading: boolean;
 }
 
-export const TopSalesList = ({ items, loading }: TopSalesProps) => {
+export const TopSalesList = ({ items, loading }: TopSalesListProps) => {
   return (
     <>
       {loading ? (
-        <div className="preloader">
-          <span></span>
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
+        <Preloader />
       ) : (
         <>
           <CatalogCardsList items={items} />

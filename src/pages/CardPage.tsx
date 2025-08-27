@@ -1,18 +1,22 @@
-import { useParams } from "react-router-dom";
+import { Preloader } from "../layouts/Preloader";
 import { CardActions } from "../components/Card/CardActions";
 import { ProductTable } from "../components/Card/ProductTable";
-import { useFetch } from "../hooks/useFetch";
-import type { CardItemType } from "../components/Card/types";
+
+import { useParams } from "react-router-dom";
 import { useContext } from "react";
+import { useApi } from "../hooks/useApi";
+
 import { CartContext } from "../contexts/CartContext";
+
+import type { CardItemType } from "../types/data.types"; 
 
 export const CardPage = () => {
   const { cartItems, addToCart } = useContext(CartContext);
 
   const { id } = useParams();
-  const { data: item, loading } = useFetch<CardItemType>(`/api/items/${id}`);
+  const { data: item, loading } = useApi<CardItemType>(`/api/items/${id}`)
 
-  if (!item) return <p>Oh fuck...</p>;
+  if (!item) return <p>Ошибка загрузки</p>;
 
   const handleAddItem = (size: string, count: number) => {
     console.log(cartItems);
@@ -29,12 +33,7 @@ export const CardPage = () => {
   return (
     <section className="catalog-item">
       {loading ? (
-        <div className="preloader">
-          <span></span>
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
+        <Preloader />
       ) : (
         <>
           <h2 className="text-center">{item.title}</h2>

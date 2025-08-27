@@ -1,13 +1,14 @@
 import type { CategoryType, ItemType } from "../../types/data.types";
 import { CatalogCategories } from "./CatalogCategories";
 import { CatalogCardsList } from "./CatalogCardsList";
+import { Preloader } from "../../layouts/Preloader";
 
 export interface CatalogProps {
   items: ItemType[] | null;
   categories: CategoryType[] | null;
   loadingItems: boolean;
   loadingCategories: boolean;
-  currentFilter: number | null;
+  currentFilter: string | null;
   hasMore: boolean;
   onLoadMore: () => void;
 }
@@ -27,12 +28,7 @@ export const Catalog = ({
   return (
     <>
       {loadingCategories || loadingItems ? (
-        <div className="preloader">
-          <span></span>
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
+        <Preloader />
       ) : (
         <>
           <CatalogCategories

@@ -3,7 +3,7 @@ import type { CategoryType } from "../../types/data.types";
 
 export interface CatalogCategoriesProps {
   categories: CategoryType[];
-  currentFilter: number | null;
+  currentFilter: string | null;
 }
 
 export const CatalogCategories = ({

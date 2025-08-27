@@ -1,24 +1,29 @@
-import { useSearchParams } from "react-router-dom";
 import { Catalog } from "../components/Catalog/Catalog";
-import { useFetch } from "../hooks/useFetch";
-import type { CategoryType, ItemType } from "../types/data.types";
-import { useLoadingItems } from "../hooks/useLoadingItems";
 import { TopSalesList } from "../components/TopSales/TopSalesList";
+
+import { useSearchParams } from "react-router-dom";
+import { useApiList } from "../hooks/useApiList";
+
+import type { CategoryType, ItemType } from "../types/data.types";
 
 export const HomePage = () => {
   const [searchParams] = useSearchParams();
-  const currentFilter = Number(searchParams.get("category")) || null;
+  const currentFilter = searchParams.get("category") || null;
 
-  const { data: topSales, loading: topSalesLoading } =
-    useFetch<ItemType[]>("/api/top-sales");
-  const { data: categories, loading: loadingCategories } =
-    useFetch<CategoryType[]>("/api/categories");
+  const { data: topSales, loading: topSalesLoading} =
+    useApiList<ItemType>("/api/top-sales");
+  const { data: categories, loading: loadingCategories} =
+    useApiList<CategoryType>("/api/categories");
   const {
-    items,
+    data: items,
     loading: loadingItems,
     setOffset,
     hasMore,
-  } = useLoadingItems("/api/items", currentFilter, null);
+  } = useApiList<ItemType>("/api/items", {
+    pagination: true,
+    filter: currentFilter,
+    query: null
+  });
 
   return (
     <>
