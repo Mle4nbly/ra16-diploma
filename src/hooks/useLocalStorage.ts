@@ -1,16 +1,10 @@
-import { useEffect, useState } from "react"
+import { useEffect, useState } from "react";
 
-export type InitValueType = {
-  content?: string;
-  name?: string,
-  email?: string
-}
-
-export const useLocalStorage = (key: string, initValue: InitValueType) => {
+export const useLocalStorage = <T>(key: string, initValue: T) => {
   const [storedValue, setStoredValue] = useState(() => {
     try {
       const item = window.localStorage.getItem(key);
-      return item ?   JSON.parse(item) : initValue;
+      return item ? JSON.parse(item) : initValue;
     } catch (error) {
       console.log(error);
       return initValue;
@@ -25,5 +19,5 @@ export const useLocalStorage = (key: string, initValue: InitValueType) => {
     }
   }, [key, storedValue]);
 
-  return {storedValue, setStoredValue}
-}
+  return { storedValue, setStoredValue };
+};

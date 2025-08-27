@@ -1,7 +1,7 @@
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { Outlet } from "react-router-dom";
-import { CartProvider } from "../../contexts/CartContext";
+import { CartProvider } from "../contexts/CartContext";
 import { Banner } from "./Banner";
 
 export const Layout = () => {
@@ -18,5 +18,5 @@ export const Layout = () => {
       </main>
       <Footer />
     </CartProvider>
-  )
-}
+  );
+};

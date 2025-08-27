@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom"
+import { NavLink } from "react-router-dom";
 
 export const Footer = () => {
   return (
@@ -9,13 +9,34 @@ export const Footer = () => {
             <h5>Информация</h5>
             <ul className="nav flex-column">
               <li className="nav-item">
-                <NavLink to="/about.html" className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>О магазине</NavLink>
+                <NavLink
+                  to="/about"
+                  className={({ isActive }) =>
+                    isActive ? "nav-link active" : "nav-link"
+                  }
+                >
+                  О магазине
+                </NavLink>
               </li>
               <li className="nav-item">
-                <NavLink to="/catalog.html" className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>Каталог</NavLink>
+                <NavLink
+                  to="/catalog"
+                  className={({ isActive }) =>
+                    isActive ? "nav-link active" : "nav-link"
+                  }
+                >
+                  Каталог
+                </NavLink>
               </li>
               <li className="nav-item">
-                <NavLink to="/contacts.html" className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>Контакты</NavLink>
+                <NavLink
+                  to="/contacts"
+                  className={({ isActive }) =>
+                    isActive ? "nav-link active" : "nav-link"
+                  }
+                >
+                  Контакты
+                </NavLink>
               </li>
             </ul>
           </section>
@@ -33,17 +54,29 @@ export const Footer = () => {
             </div>
           </section>
           <section>
-            <div className="footer-copyright">2009-2019 © BosaNoga.ru — модный интернет-магазин обуви и аксессуаров.
-              Все права защищены.<br />Доставка по всей России!
+            <div className="footer-copyright">
+              2009-2019 © BosaNoga.ru — модный интернет-магазин обуви и
+              аксессуаров. Все права защищены.
+              <br />
+              Доставка по всей России!
             </div>
           </section>
         </div>
         <div className="col text-right">
           <section className="footer-contacts">
             <h5>Контакты:</h5>
-            <a className="footer-contacts-phone" href="tel:+7-495-790-35-03">+7 495 79 03 5 03</a>
-            <span className="footer-contacts-working-hours">Ежедневно: с 09-00 до 21-00</span>
-            <a className="footer-contacts-email" href="mailto:office@bosanoga.ru">office@bosanoga.ru</a>
+            <a className="footer-contacts-phone" href="tel:+7-495-790-35-03">
+              +7 495 79 03 5 03
+            </a>
+            <span className="footer-contacts-working-hours">
+              Ежедневно: с 09-00 до 21-00
+            </span>
+            <a
+              className="footer-contacts-email"
+              href="mailto:office@bosanoga.ru"
+            >
+              office@bosanoga.ru
+            </a>
             <div className="footer-social-links">
               <div className="footer-social-link footer-social-link-twitter"></div>
               <div className="footer-social-link footer-social-link-vk"></div>
@@ -52,5 +85,5 @@ export const Footer = () => {
         </div>
       </div>
     </footer>
-  )
-}
+  );
+};
