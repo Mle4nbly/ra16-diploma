@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { CartItem } from "../../contexts/CartContext";
+import type { CartItem } from "../../types/data.types";
 import { Preloader } from "../../layouts/Preloader";
 import { useApi } from "../../hooks/useApi";
 
@@ -15,7 +15,7 @@ export const OrderForm = ({
   const [address, setAddress] = useState("");
   const [agreement, setAgreement] = useState(false);
 
-  const {loading, error, sendData} = useApi('/api/order')
+  const { loading, error, sendData } = useApi("/api/order");
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     const form = e.currentTarget;
@@ -23,11 +23,11 @@ export const OrderForm = ({
 
     if (!form.checkValidity()) {
       e.stopPropagation();
-      setValidated(true)
+      setValidated(true);
       return;
     }
 
-    setValidated(true)
+    setValidated(true);
 
     const result = await sendData("POST", {
       owner: { phone, address },
@@ -43,11 +43,18 @@ export const OrderForm = ({
       {loading ? (
         <Preloader />
       ) : (
-        <div className="card" style={{
-          maxWidth: "30rem",
-          margin: "0 auto"
-        }}>
-          <form onSubmit={handleSubmit} className={`card-body needs-validation ${validated ? "was-validated" : ""}`} noValidate>
+        <div
+          className="card"
+          style={{
+            maxWidth: "30rem",
+            margin: "0 auto",
+          }}
+        >
+          <form
+            onSubmit={handleSubmit}
+            className={`card-body needs-validation ${validated ? "was-validated" : ""}`}
+            noValidate
+          >
             <div className="form-group">
               <label htmlFor="phone">Телефон</label>
               <input
@@ -76,7 +83,7 @@ export const OrderForm = ({
                 className="form-control"
                 id="address"
                 placeholder="Адрес доставки"
-                required 
+                required
               />
               <div className="invalid-feedback">
                 Пожалуйста, заполните адрес доставки

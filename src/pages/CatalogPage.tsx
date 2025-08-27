@@ -11,7 +11,8 @@ export const CatalogPage = () => {
   const currentFilter = searchParams.get("category") || null;
   const query = searchParams.get("q") || null;
 
-  const { data: categories, loading: loadingCategories } = useApiList<CategoryType>('/api/categories')
+  const { data: categories, loading: loadingCategories } =
+    useApiList<CategoryType>("/api/categories");
   const {
     data: items,
     loading: loadingItems,
@@ -20,8 +21,8 @@ export const CatalogPage = () => {
   } = useApiList<ItemType>("/api/items", {
     pagination: true,
     filter: currentFilter,
-    query: query
-  })
+    query: query,
+  });
 
   return (
     <section className="catalog">

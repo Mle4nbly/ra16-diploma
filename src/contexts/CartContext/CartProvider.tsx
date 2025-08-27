@@ -1,27 +1,8 @@
-import { createContext, useState, type ReactNode } from "react";
-import { useLocalStorage } from "../hooks/useLocalStorage";
+import { useState, type ReactNode } from "react";
+import { useLocalStorage } from "../../hooks/useLocalStorage";
+import { CartContext } from "./CartContext";
 
-export type CartItem = {
-  id: number;
-  title: string;
-  size: string;
-  count: number;
-  price: number;
-};
-
-export type CartContextType = {
-  cartItems: CartItem[];
-  addToCart: (product: CartItem) => void;
-  removeFromCart: (id: number, size: string) => void;
-  clearCart: () => void;
-};
-
-export const CartContext = createContext<CartContextType>({
-  cartItems: [],
-  addToCart: () => {},
-  removeFromCart: () => {},
-  clearCart: () => {},
-});
+import type { CartItem } from "../../types/data.types";
 
 export const CartProvider = ({ children }: { children: ReactNode }) => {
   const { storedValue, setStoredValue } = useLocalStorage<CartItem[]>(

@@ -10,9 +10,9 @@ export const HomePage = () => {
   const [searchParams] = useSearchParams();
   const currentFilter = searchParams.get("category") || null;
 
-  const { data: topSales, loading: topSalesLoading} =
+  const { data: topSales, loading: topSalesLoading } =
     useApiList<ItemType>("/api/top-sales");
-  const { data: categories, loading: loadingCategories} =
+  const { data: categories, loading: loadingCategories } =
     useApiList<CategoryType>("/api/categories");
   const {
     data: items,
@@ -22,7 +22,7 @@ export const HomePage = () => {
   } = useApiList<ItemType>("/api/items", {
     pagination: true,
     filter: currentFilter,
-    query: null
+    query: null,
   });
 
   return (

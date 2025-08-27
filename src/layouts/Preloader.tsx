@@ -6,5 +6,5 @@ export const Preloader = () => {
       <span></span>
       <span></span>
     </div>
-  )
-}
+  );
+};

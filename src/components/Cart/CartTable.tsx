@@ -1,6 +1,6 @@
 import { v4 as uuidv4 } from "uuid";
 
-import type { CartItem } from "../../contexts/CartContext";
+import type { CartItem } from "../../types/data.types";
 import { NavLink } from "react-router-dom";
 
 export interface CartTableProps {

@@ -1,16 +1,16 @@
 type ErrorBlockProps = {
-  message?: string,
-  onRetry?: () => void
-}
+  message?: string;
+  onRetry?: () => void;
+};
 
 export const ErrorBlock = ({
   message = "Ошибка загрузки",
-  onRetry
-}: ErrorBlockProps ) => {
+  onRetry,
+}: ErrorBlockProps) => {
   return (
     <div className="error-block">
       <h2 className="text-center">{message}</h2>
-      {onRetry ? <button onClick={onRetry}>Повторить</button> : ''}
+      {onRetry ? <button onClick={onRetry}>Повторить</button> : ""}
     </div>
   );
 };

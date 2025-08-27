@@ -26,3 +26,11 @@ export interface CardItemType extends ItemType {
     },
   ];
 }
+
+export type CartItem = {
+  id: number;
+  title: string;
+  size: string;
+  count: number;
+  price: number;
+};

@@ -8,13 +8,13 @@ import { useApi } from "../hooks/useApi";
 
 import { CartContext } from "../contexts/CartContext";
 
-import type { CardItemType } from "../types/data.types"; 
+import type { CardItemType } from "../types/data.types";
 
 export const CardPage = () => {
   const { cartItems, addToCart } = useContext(CartContext);
 
   const { id } = useParams();
-  const { data: item, loading } = useApi<CardItemType>(`/api/items/${id}`)
+  const { data: item, loading } = useApi<CardItemType>(`/api/items/${id}`);
 
   if (!item) return <p>Ошибка загрузки</p>;
 
