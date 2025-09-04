@@ -7,11 +7,7 @@ type FetchOpts = RequestInit & {
 };
 
 export const useApiList = <T>(endpoint: string, opts: FetchOpts = {}) => {
-  const {
-    pagination = false,
-    filter = null,
-    query = null
-  } = opts;
+  const { pagination = false, filter = null, query = null } = opts;
 
   const [data, setData] = useState<T[]>([]);
   const [loading, setLoading] = useState(false);
@@ -54,7 +50,7 @@ export const useApiList = <T>(endpoint: string, opts: FetchOpts = {}) => {
         }`;
 
         const response = await fetch(url, {
-          signal: controller.signal
+          signal: controller.signal,
         });
         if (!response.ok) throw new Error("Ошибка запроса");
 

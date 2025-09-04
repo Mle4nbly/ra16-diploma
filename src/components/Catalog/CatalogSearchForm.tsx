@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 
 export interface CatalogSearchProps {
@@ -15,13 +15,22 @@ export const CatalogSearchForm = () => {
     return query ? query : "";
   });
 
+  useEffect(() => {
+    setValue(() => {
+      return query ? query : "";
+    });
+  }, [query]);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!value.trim()) return;
 
     const params = new URLSearchParams(searchParams);
 
-    params.set("q", value);
+    if (value.trim()) {
+      params.set("q", value.trim());
+    } else {
+      params.delete("q");
+    }
 
     navigate(`${url.pathname}?${params.toString()}`);
   };
