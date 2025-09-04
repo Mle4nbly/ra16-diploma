@@ -10,8 +10,7 @@ export const useApiList = <T>(endpoint: string, opts: FetchOpts = {}) => {
   const {
     pagination = false,
     filter = null,
-    query = null,
-    ...fetchOpts
+    query = null
   } = opts;
 
   const [data, setData] = useState<T[]>([]);
@@ -54,10 +53,8 @@ export const useApiList = <T>(endpoint: string, opts: FetchOpts = {}) => {
           params ? `?${params}` : ""
         }`;
 
-        console.log(url);
         const response = await fetch(url, {
-          signal: controller.signal,
-          ...fetchOpts,
+          signal: controller.signal
         });
         if (!response.ok) throw new Error("Ошибка запроса");
 
@@ -78,9 +75,9 @@ export const useApiList = <T>(endpoint: string, opts: FetchOpts = {}) => {
         if (error instanceof Error) {
           if (error.name !== "AbortError") {
             setError(error.message);
-          } 
+          }
         } else {
-          setError('Неопознанная ошибка')
+          setError("Неопознанная ошибка");
         }
       } finally {
         setLoading(false);
@@ -90,7 +87,7 @@ export const useApiList = <T>(endpoint: string, opts: FetchOpts = {}) => {
     fetchData();
 
     return () => controller.abort();
-  }, [endpoint, filter, query, offset, fetchOpts, pagination, buildParams]);
+  }, [endpoint, filter, query, offset, pagination, buildParams]);
 
   return { data, loading, error, offset, hasMore, setOffset };
 };

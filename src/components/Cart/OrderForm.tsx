@@ -15,7 +15,7 @@ export const OrderForm = ({
   const [address, setAddress] = useState("");
   const [agreement, setAgreement] = useState(false);
 
-  const { loading, error, sendData } = useApi("/api/order");
+  const { loading, sendData } = useApi("/api/order");
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     const form = e.currentTarget;
@@ -34,7 +34,7 @@ export const OrderForm = ({
       items,
     });
 
-    if (!error && result) onClear();
+    if (result) onClear();
   };
 
   return (

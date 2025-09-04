@@ -6,7 +6,7 @@ import { useParams } from "react-router-dom";
 import { useContext } from "react";
 import { useApi } from "../hooks/useApi";
 
-import { CartContext } from "../contexts/CartContext";
+import { CartContext } from "../contexts/CartContext/CartContext";
 
 import type { CardItemType } from "../types/data.types";
 

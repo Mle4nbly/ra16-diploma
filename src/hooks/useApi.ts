@@ -30,9 +30,9 @@ export const useApi = <T>(endpoint: string) => {
         if (error instanceof Error) {
           if (error.name !== "AbortError") {
             setError(error.message);
-          } 
+          }
         } else {
-          setError('Неопознанная ошибка')
+          setError("Неопознанная ошибка");
         }
       } finally {
         setLoading(false);
@@ -63,9 +63,9 @@ export const useApi = <T>(endpoint: string) => {
       if (error instanceof Error) {
         if (error.name !== "AbortError") {
           setError(error.message);
-        } 
+        }
       } else {
-        setError('Неопознанная ошибка')
+        setError("Неопознанная ошибка");
       }
 
       return null;

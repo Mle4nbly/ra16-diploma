@@ -1,7 +1,7 @@
 import { CartTable } from "../components/Cart/CartTable";
 import { OrderForm } from "../components/Cart/OrderForm";
 
-import { CartContext } from "../contexts/CartContext";
+import { CartContext } from "../contexts/CartContext/CartContext";
 
 import { useContext } from "react";
 
